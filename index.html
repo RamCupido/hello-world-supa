@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Hola Vercel + Supabase</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body { font-family: sans-serif; display: grid; place-items: center; min-height: 100vh; }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+
+    <h1 id="messages">Cargando...</h1>
+
+    <script>
+        // 3. ¡PEGA TUS CLAVES DE SUPABASE AQUÍ!
+        const SUPABASE_URL = 'https://uewuuezkpabxxltjbuyd.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVld3V1ZXprcGFieHhsdGpidXlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI3ODMzMDIsImV4cCI6MjA3ODM1OTMwMn0.ZZywApzDYLIgCJiVDinAQUSGKqDz5_ik7VfvitWK9pQ';
+
+        // 4. Conectamos con Supabase
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // 5. Creamos una función para pedir los datos
+        async function getMensaje() {
+            // Pedimos el 'texto' de la tabla 'mensajes'
+            // Usamos limit(1).single() para traer solo el primer registro
+            const { data, error } = await supabase
+                .from('Messages')
+                .select('texts')
+                .limit(1)
+                .single(); // .single() convierte el resultado de un array [ ] a un objeto { }
+
+            if (error) {
+                console.error('Error:', error);
+                document.getElementById('messages').innerText = 'Error al cargar';
+            } else {
+                // 6. Actualizamos el H1 con el texto de la base de datos
+                document.getElementById('messages').innerText = data.texts;
+            }
+        }
+
+        // 7. Llamamos a la función
+        getMensaje();
+    </script>
+</body>
+</html>
